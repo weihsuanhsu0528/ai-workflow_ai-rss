@@ -2,12 +2,6 @@
 
 透過 [Google Apps Script](https://script.google.com/home) 抓取 RSS 資訊來源，呼叫 Gemini API（目前設定為 `gemini-3.5-flash-lite`）篩選並彙整有價值的 AI 技術情報（如最新 AI 應用、開源專案、模型更新或實用工具），再以 HTML 格式寄送摘要通知並記錄已處理網址的自動化腳本。
 
-## 專案資訊
-
-- **專案名稱**：`AiFlow_AI-RSS`
-- **主要檔案**：`ai-rss.gs`
-- **主要進入點函式**：`dailyAiNewsDigest`
-- **Script ID**：`11cc9zb3ZEeHaflmdaKixczGLA9WIoxEpCeEAmT4JweC74Bp8P0kzHYAQ`
 
 ## 核心用途與運作流程
 
@@ -25,9 +19,9 @@
 | :--- | :--- |
 | `GEMINI_API_KEY` | Google Gemini API 金鑰 |
 | `SHEET_ID` | 用於存放已寄送網址紀錄的 Google 試算表 ID（若改由 Script Properties 管理） |
-| `RECIPIENT_EMAIL` | 接收摘要信件的收件者信箱（若改由 Script Properties 管理） |
+| `RECIPIENT_EMAIL` | 接收摘要信件的收件者信箱（預設取得執行者帳號） |
 
-### 2. 程式碼常數與參數（`ai-rss.gs`）
+### 2. 程式碼常數與參數
 
 | 項目 | 說明 |
 | :--- | :--- |
@@ -39,12 +33,12 @@
 ## 如何套用到你的環境
 
 ### 步驟一：建立或開啟 Apps Script 專案
-1. 前往 [Google Apps Script](https://script.google.com/home) 建立新專案（或開啟既有專案 `AiFlow_AI-RSS`）。
-2. 在左側「檔案」建立或編輯 `ai-rss.gs`，貼上完整程式碼後按儲存。
+1. 前往 [Google Apps Script](https://script.google.com/home) 建立新專案。
+2. 在左側「檔案」建立並貼上完整程式碼後按**儲存**。
 
 ### 步驟二：設定指令碼屬性
 1. 點擊左側選單的 **專案設定**（齒輪圖示）。
-2. 在「指令碼屬性」區段新增 `GEMINI_API_KEY`（以及 `SHEET_ID`、`RECIPIENT_EMAIL`，視程式讀取方式而定）並儲存。
+2. 在「指令碼屬性」區段新增 `GEMINI_API_KEY`（以及 `SHEET_ID`，視程式讀取方式而定）並**儲存**。
 
 ### 步驟三：手動測試執行
 1. 回到左側 **編輯器**，在上方函式選單選擇 `dailyAiNewsDigest`。
