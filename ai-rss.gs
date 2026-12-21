@@ -5,7 +5,9 @@ const RECIPIENT_EMAIL = Session.getEffectiveUser().getEmail(); // 取得執行�
 
 // 可放入多個 Google 快訊 RSS 網址，或科技媒體 RSS（如 TechCrunch AI、Hacker News 等）
 const RSS_URLS = [
-  "https://www.google.com/alerts/feeds/02000065992587433420/15269605236109164189"
+  // 請填入你的 RSS 訂閱網址，或改由指令碼屬性讀取
+  // e.g. 若使用預設佔位網址，提醒先替換
+  'https://www.google.com/alerts/feeds/<YOUR_USER_ID>/<YOUR_FEED_ID>',
 ];
 
 // === 已寄送網址儲存設定（改存 Google 試算表，並限制保留最新 200 筆）===
@@ -54,32 +56,6 @@ function getSentUrlsSet_() {
   return urlSet;
 }
 
-/**
- * 批次儲存多筆尚未記錄的新網址到試算表
- * @param {string[]} newUrls - 要記錄的新網址陣列
- */
-function saveNewSentUrlsToSheet(newUrls) {
-  if (!Array.isArray(newUrls) || newUrls.length === 0) return;
-
-  const sheet = getSentUrlsSheet_();
-  const existingSet = getSentUrlsSet_();
-  const now = new Date();
-  const rowsToAppend = [];
-
-  newUrls.forEach((rawUrl) => {
-    const url = rawUrl ? String(rawUrl).trim() : '';
-    if (url && !existingSet.has(url)) {
-      rowsToAppend.push([url, now]);
-      existingSet.add(url);
-    }
-  });
-
-  if (rowsToAppend.length > 0) {
-    const startRow = sheet.getLastRow() + 1;
-    sheet.getRange(startRow, 1, rowsToAppend.length, 2).setValues(rowsToAppend);
-  }
-}
-
 function dailyAiNewsDigest() {
   if (!GEMINI_API_KEY) {
       throw new Error("找不到 GEMINI_API_KEY，請先至「專案設定 > 指令碼屬性」中設定！");
@@ -96,7 +72,7 @@ function dailyAiNewsDigest() {
   // 2. 請 Gemini 過濾廣告並產生摘要
   const summaryHtml = summarizeWithGemini(newArticles);
   
-  // 【防呆第二關】若 AI 判斷全數為廣告或無價值新聞，回傳 NO_NEWS，同樣不寄信
+  // 【防呆第二關】若 AI 判斷全數為廣告或無價值新聞，回傳 NO_VALID_NEWS，同樣不寄信
   if (!summaryHtml || summaryHtml.includes("NO_VALID_NEWS")) {
     Logger.log("偵測結果：雖有新文章，但經 AI 過濾後無具備價值的 AI 情報，不發送郵件。");
     return;
