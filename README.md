@@ -20,13 +20,13 @@
 | `GEMINI_API_KEY` | Google Gemini API 金鑰 |
 | `SHEET_ID` | 用於存放已寄送網址紀錄的 Google 試算表 ID（若改由 Script Properties 管理） |
 | `RECIPIENT_EMAIL` | 接收摘要信件的收件者信箱（預設取得執行者帳號） |
+| `RSS_URLS` | 來源 RSS 網址清單（可填入一或多個 Google 快訊或媒體 RSS Feed） |
 
 ### 2. 程式碼常數與參數
 
 | 項目 | 說明 |
 | :--- | :--- |
 | `model` | 呼叫 Gemini `generateContent` API 所使用的模型（目前為 `gemini-3.5-flash-lite`） |
-| `RSS_URLS` | 來源 RSS 網址清單（可填入一或多個 Google 快訊或媒體 RSS Feed） |
 | `SHEET_NAME` | 存放已寄送紀錄的工作表名稱（例如 `queriedUrls`） |
 | `MAX_SENT_URLS` | 保留已寄送網址的上限筆數（例如 `200`） |
 

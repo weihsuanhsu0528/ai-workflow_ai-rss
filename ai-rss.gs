@@ -5,9 +5,7 @@ const RECIPIENT_EMAIL = Session.getEffectiveUser().getEmail(); // 取得執行�
 
 // 可放入多個 Google 快訊 RSS 網址，或科技媒體 RSS（如 TechCrunch AI、Hacker News 等）
 const RSS_URLS = [
-  // 請填入你的 RSS 訂閱網址，或改由指令碼屬性讀取
-  // e.g. 若使用預設佔位網址，提醒先替換
-  'https://www.google.com/alerts/feeds/<YOUR_USER_ID>/<YOUR_FEED_ID>',
+  PropertiesService.getScriptProperties().getProperty("RSS_URL"),
 ];
 
 // === 已寄送網址儲存設定（改存 Google 試算表，並限制保留最新 200 筆）===
@@ -91,7 +89,7 @@ function dailyAiNewsDigest() {
 // 抓取 RSS 並比對歷史紀錄，只留下真正沒看過的新文章
 function fetchUnseenRssItems(urls = RSS_URLS, hoursLimit = 24) {
   const cutoffTime = new Date(Date.now() - hoursLimit * 60 * 60 * 1000);
-  const sentUrls = getSentUrls();
+  const sentUrlsSet = new Set(getSentUrls());
   const articles = [];
 
   urls.forEach(url => {
@@ -120,9 +118,10 @@ function fetchUnseenRssItems(urls = RSS_URLS, hoursLimit = 24) {
           const pubDate = updatedStr ? new Date(updatedStr) : new Date();
           const title = entry.getChildText("title", ns);
           const linkEl = entry.getChild("link", ns);
-          const link = linkEl ? linkEl.getAttribute("href").getValue() : "";
+          const hrefAttr = linkEl ? linkEl.getAttribute("href") : null;
+          const link = hrefAttr ? hrefAttr.getValue() : ""
 
-          if (pubDate >= cutoffTime && link && !sentUrls.includes(link)) {
+          if (pubDate >= cutoffTime && link && !sentUrlsSet.has(link)) {
             articles.push({ title, link, pubDate });
           }
         });
@@ -140,7 +139,7 @@ function fetchUnseenRssItems(urls = RSS_URLS, hoursLimit = 24) {
           const title = item.getChildText("title");
           const link = item.getChildText("link");
 
-          if (pubDate >= cutoffTime && link && !sentUrls.includes(link)) {
+          if (pubDate >= cutoffTime && link && !sentUrlsSet.has(link)) {
             articles.push({ title, link, pubDate });
           }
         });
